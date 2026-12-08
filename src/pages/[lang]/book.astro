@@ -2,17 +2,23 @@
 import Base from "../../layouts/Base.astro";
 import Disclaimer from "../../components/Disclaimer.astro";
 import { langPaths, t, type Lang } from "../../i18n";
+import BookingWidget from "../../components/islands/BookingWidget";
 import { waLink } from "../../lib/whatsapp";
+import en from "../../i18n/en.json";
+import hi from "../../i18n/hi.json";
 import { SITE } from "../../site";
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
+const strings = Object.fromEntries(Object.entries(lang === "hi" ? hi : en).filter(([k]) => k.startsWith("bk.")));
+// Public site key, set at build time. Falls back to Cloudflare's always-pass test key for local and preview builds.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 ---
 <Base lang={lang} path="/book" title={`${t(lang, "book.title")} | ${SITE.name}`} description={t(lang, "book.description")}>
   <h1>{t(lang, "book.title")}</h1>
   <p>{t(lang, "book.description")}</p>
-  <!-- BookingWidget island (LLD section 3.3) lands in week 3. -->
-  <p class="placeholder">{t(lang, "book.comingSoon")}</p>
-  <p><a class="btn btn-primary" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="book">{t(lang, "cta.whatsapp")}</a></p>
+  <BookingWidget client:load lang={lang} s={strings} siteKey={siteKey} />
+  <noscript><p class="placeholder">{t(lang, "book.comingSoon")}</p></noscript>
+  <p><a class="btn btn-outline" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="book">{t(lang, "cta.whatsapp")}</a></p>
   <Disclaimer lang={lang} />
 </Base>
