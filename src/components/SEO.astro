@@ -1,0 +1,35 @@
+---
+// Title, meta, canonical, hreflang, Open Graph and JSON-LD (LLD section 2.3)
+import { htmlLang, otherLang, type Lang } from "../i18n";
+
+interface Props {
+  title: string; // <= 60 chars
+  description: string; // <= 155 chars
+  path: string; // path without language, e.g. "/conditions/skin"; "" for home
+  lang: Lang;
+  image?: string; // 1200x630
+  type?: "website" | "article";
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+const { title, description, path, lang, image = "/og/default.jpg", type = "website", jsonLd = [], noindex = false } = Astro.props;
+const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+const href = (l: Lang) => `${base}/${l}${path}${path === "" ? "/" : ""}`;
+const url = href(lang);
+const alt = otherLang(lang);
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={url} />
+<link rel="alternate" hreflang={htmlLang(lang)} href={url} />
+<link rel="alternate" hreflang={htmlLang(alt)} href={href(alt)} />
+<link rel="alternate" hreflang="x-default" href={href("hi")} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={`${base}${image}`} />
+<meta property="og:locale" content={lang === "hi" ? "hi_IN" : "en_IN"} />
+<meta name="twitter:card" content="summary_large_image" />
+{jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}

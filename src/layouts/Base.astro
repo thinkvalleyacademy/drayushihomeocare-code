@@ -1,0 +1,36 @@
+---
+import "../styles/global.css";
+import SEO from "../components/SEO.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppFab from "../components/WhatsAppFab.astro";
+import { htmlLang, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  path: string;
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  jsonLd?: object[];
+  image?: string;
+}
+const { lang, path, ...seo } = Astro.props;
+---
+<!doctype html>
+<html lang={htmlLang(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <SEO lang={lang} path={path} {...seo} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header lang={lang} path={path} />
+    <main id="main" class="container"><slot /></main>
+    <Footer lang={lang} />
+    <WhatsAppFab lang={lang} />
+    <!-- Consent banner and consent-gated analytics arrive in week 4 (LLD section 8). -->
+  </body>
+</html>

@@ -1,0 +1,28 @@
+---
+import { t, type Lang } from "../i18n";
+import LangSwitch from "./LangSwitch.astro";
+import { SITE } from "../site";
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const nav = [
+  ["", "nav.home"], ["/about", "nav.about"], ["/services", "nav.services"],
+  ["/blog", "nav.blog"], ["/faq", "nav.faq"], ["/contact", "nav.contact"],
+] as const;
+---
+<header class="site-header">
+  <div class="container header-row">
+    <a href={`/${lang}/`} class="brand">{SITE.name}</a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map(([p, key]) => (
+          <li><a href={`/${lang}${p || "/"}`} aria-current={p === path ? "page" : undefined}>{t(lang, key)}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="tel" href={`tel:${SITE.phoneE164}`} data-track="call_click" data-track-location="header">{t(lang, "cta.call")}</a>
+      <LangSwitch lang={lang} path={path} />
+      <a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="header">{t(lang, "nav.book")}</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import { langPaths, t, type Lang } from "../../i18n";
+import { physicianJsonLd } from "../../lib/jsonld";
+import { waLink } from "../../lib/whatsapp";
+import { SITE } from "../../site";
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+---
+<Base lang={lang} path="" title={t(lang, "home.title")} description={t(lang, "home.description")} jsonLd={[physicianJsonLd(base, lang)]}>
+  <section class="hero">
+    <h1>{t(lang, "home.heroTitle")}</h1>
+    <p>{t(lang, "home.heroText")}</p>
+    <p><strong>{SITE.doctor}</strong> · {t(lang, "home.credentials")}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="hero">{t(lang, "cta.book")}</a>
+      <a class="btn btn-outline" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="hero">{t(lang, "cta.whatsapp")}</a>
+    </div>
+  </section>
+  <section>
+    <p class="placeholder">{t(lang, "placeholder")} (why homeopathy, services, how it works, reviews teaser, FAQ teaser)</p>
+  </section>
+</Base>

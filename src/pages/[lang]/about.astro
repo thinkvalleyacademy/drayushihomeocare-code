@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import { langPaths, t, type Lang } from "../../i18n";
+import { SITE } from "../../site";
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} path="/about" title={`${t(lang, "about.title")} | ${SITE.name}`} description={t(lang, "about.description")}>
+  <h1>{t(lang, "about.title")}</h1>
+  <p class="placeholder">{t(lang, "placeholder")}</p>
+  <p><a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="about">{t(lang, "cta.book")}</a></p>
+</Base>

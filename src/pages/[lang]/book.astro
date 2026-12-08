@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import { langPaths, t, type Lang } from "../../i18n";
+import { waLink } from "../../lib/whatsapp";
+import { SITE } from "../../site";
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} path="/book" title={`${t(lang, "book.title")} | ${SITE.name}`} description={t(lang, "book.description")}>
+  <h1>{t(lang, "book.title")}</h1>
+  <p>{t(lang, "book.description")}</p>
+  <!-- BookingWidget island (LLD section 3.3) lands in week 3. -->
+  <p class="placeholder">{t(lang, "book.comingSoon")}</p>
+  <p><a class="btn btn-primary" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="book">{t(lang, "cta.whatsapp")}</a></p>
+  <Disclaimer lang={lang} />
+</Base>

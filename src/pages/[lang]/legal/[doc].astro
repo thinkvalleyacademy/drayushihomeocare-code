@@ -1,0 +1,15 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { LANGS, t, type Lang } from "../../../i18n";
+import { SITE } from "../../../site";
+
+export const getStaticPaths = () =>
+  LANGS.flatMap((lang) => (["privacy", "terms", "disclaimer"] as const).map((doc) => ({ params: { lang, doc } })));
+const lang = Astro.params.lang as Lang;
+const doc = Astro.params.doc as "privacy" | "terms" | "disclaimer";
+const title = t(lang, `legal.${doc}`);
+---
+<Base lang={lang} path={`/legal/${doc}`} title={`${title} | ${SITE.name}`} description={title}>
+  <h1>{title}</h1>
+  <p class="placeholder">{t(lang, "legal.draftNotice")}</p>
+</Base>

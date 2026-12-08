@@ -1,0 +1,24 @@
+---
+import { t, type Lang } from "../i18n";
+import Disclaimer from "./Disclaimer.astro";
+import { SITE } from "../site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const social = Object.entries(SITE.social);
+---
+<footer class="site-footer">
+  <div class="container">
+    <Disclaimer lang={lang} />
+    <ul class="social">
+      {social.map(([platform, href]) => (
+        <li><a href={href} target="_blank" rel="noopener" data-track="social_click" data-track-platform={platform}>{platform}</a></li>
+      ))}
+    </ul>
+    <ul class="legal">
+      <li><a href={`/${lang}/legal/privacy`}>{t(lang, "legal.privacy")}</a></li>
+      <li><a href={`/${lang}/legal/terms`}>{t(lang, "legal.terms")}</a></li>
+      <li><a href={`/${lang}/legal/disclaimer`}>{t(lang, "legal.disclaimer")}</a></li>
+    </ul>
+    <p class="copyright">© {new Date().getFullYear()} {SITE.name}. {t(lang, "footer.rights")}</p>
+  </div>
+</footer>

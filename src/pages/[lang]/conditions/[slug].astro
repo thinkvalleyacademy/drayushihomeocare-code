@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import Disclaimer from "../../../components/Disclaimer.astro";
+import { t, type Lang } from "../../../i18n";
+import { breadcrumbJsonLd } from "../../../lib/jsonld";
+import { SITE } from "../../../site";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("conditions");
+  return entries.map((entry) => ({ params: { lang: entry.data.lang, slug: entry.id.split("/").pop()! }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const { Content } = await render(entry);
+const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+const path = `/conditions/${Astro.params.slug}`;
+---
+<Base
+  lang={lang}
+  path={path}
+  title={`${entry.data.title} | ${SITE.name}`}
+  description={entry.data.description}
+  jsonLd={[breadcrumbJsonLd([
+    { name: t(lang, "nav.home"), url: `${base}/${lang}/` },
+    { name: entry.data.title, url: `${base}/${lang}${path}` },
+  ])]}>
+  <article>
+    <h1>{entry.data.title}</h1>
+    {entry.data.placeholder && <p class="placeholder">{t(lang, "placeholder")}</p>}
+    <Content />
+    <p><a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="condition">{t(lang, "cta.book")}</a></p>
+    <Disclaimer lang={lang} />
+  </article>
+</Base>
