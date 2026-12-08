@@ -47,12 +47,15 @@ tests/                 unit/ and integration/ (e2e with Playwright later)
 Search for `PLACEHOLDER` and the `.placeholder` CSS class. Pending: registration number, logo and
 photos, real social handles, six condition topics, final domain, default language, fee, review texts.
 
-## Deploying (once the clinic's Cloudflare account exists)
+## Deploying
 
-1. `npx wrangler d1 create ahc-db` and put the returned `database_id` in `wrangler.jsonc`.
-2. `npm run db:migrate:remote`
-3. Set secrets: `npx wrangler secret put SESSION_SECRET` (and email, Turnstile, analytics IDs).
-4. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as GitHub secrets and enable the deploy jobs in `.github/workflows/ci.yml`.
+Deploys run from GitHub Actions (`.github/workflows/deploy.yml`); nobody runs Cloudflare commands by hand.
+
+1. Create a Cloudflare API token from the **Edit Cloudflare Workers** template, adding **Account → D1 → Edit**.
+2. Add repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+3. Merge to `main`: CI finds or creates the `ahc-db` D1 database, applies migrations and deploys the Worker.
+   Each pull request gets a preview URL as a comment.
+4. Runtime secrets (later weeks): `npx wrangler secret put SESSION_SECRET`, plus email, Turnstile and analytics keys.
 
 ## Status
 

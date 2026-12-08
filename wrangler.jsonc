@@ -4,11 +4,13 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Preview URLs for pull requests
+  "preview_urls": true,
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "ahc-db",
-      // Placeholder: replace after `wrangler d1 create ahc-db` in the clinic's Cloudflare account
+      // Placeholder for local dev. CI (scripts/ensure-d1.mjs) fills in the real id before each deploy.
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }

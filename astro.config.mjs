@@ -11,7 +11,8 @@ export default defineConfig({
   site: SITE,
   // Static-first: pages are prerendered unless they opt out with `export const prerender = false`
   output: "static",
-  adapter: cloudflare(),
+  // Images are optimised at build time, so no paid Cloudflare Images binding is needed.
+  adapter: cloudflare({ imageService: "compile" }),
   integrations: [
     preact(),
     sitemap({
