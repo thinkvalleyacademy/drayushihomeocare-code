@@ -37,9 +37,9 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.secrets.outputs.ready == 'true'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.secrets.outputs.ready == 'true'
         with:
           node-version: 22
@@ -68,8 +68,16 @@ jobs:
         id: preview
         if: steps.secrets.outputs.ready == 'true' && github.event_name == 'pull_request'
         run: |
-          npx wrangler versions upload --preview-alias "pr-${{ github.event.number }}" \
-            --message "PR #${{ github.event.number }} ${{ github.event.pull_request.head.sha }}" | tee upload.log
+          set -o pipefail
+          if ! npx wrangler versions upload --preview-alias "pr-${{ github.event.number }}" \
+            --message "PR #${{ github.event.number }} ${{ github.event.pull_request.head.sha }}" 2>&1 | tee upload.log; then
+            if grep -q "does not yet exist" upload.log; then
+              # Previews need the Worker to exist; the first merge to main creates it.
+              echo "::notice::No production Worker yet. Merge to main once, then PR previews work."
+              exit 0
+            fi
+            exit 1
+          fi
           url=$(grep -oE 'https://pr-[^ ]+\.workers\.dev' upload.log | head -1)
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
