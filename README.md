@@ -55,7 +55,15 @@ Deploys run from GitHub Actions (`.github/workflows/deploy.yml`); nobody runs Cl
 2. Add repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 3. Merge to `main`: CI finds or creates the `ahc-db` D1 database, applies migrations and deploys the Worker.
    Each pull request gets a preview URL as a comment.
-4. Runtime secrets (later weeks): `npx wrangler secret put SESSION_SECRET`, plus email, Turnstile and analytics keys.
+4. Runtime secrets, set in Cloudflare → Workers & Pages → dr-ayushi-homeocare → Settings → Variables and Secrets
+   (type **Secret**). Booking returns 503 until the first two exist.
+
+   | Name | Value |
+   |---|---|
+   | `SESSION_SECRET` | Long random string (e.g. `openssl rand -hex 32`) |
+   | `TURNSTILE_SECRET` | Secret key of a Turnstile widget (Cloudflare → Turnstile → Add widget) |
+   | `EMAIL_API_KEY`, `EMAIL_FROM` | Resend API key and a sender on a verified domain (optional; without them bookings still work, no email) |
+   | `NOTIFY_EMAIL` | Optional override; defaults to `notify_email` in the settings table |
 
 ## Status
 
