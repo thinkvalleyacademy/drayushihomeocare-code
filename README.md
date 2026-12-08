@@ -61,7 +61,7 @@ Deploys run from GitHub Actions (`.github/workflows/deploy.yml`); nobody runs Cl
    | Name | Value |
    |---|---|
    | `SESSION_SECRET` | Long random string (e.g. `openssl rand -hex 32`) |
-   | `TURNSTILE_SECRET` | Secret key of a Turnstile widget (Cloudflare → Turnstile → Add widget) |
+   | `TURNSTILE_SECRET` | Secret key of a Turnstile widget (Cloudflare → Turnstile → Add widget). Put its **site key** in GitHub → Settings → Secrets and variables → Actions → **Variables** as `TURNSTILE_SITE_KEY` |
    | `EMAIL_API_KEY`, `EMAIL_FROM` | Resend API key and a sender on a verified domain (optional; without them bookings still work, no email) |
    | `NOTIFY_EMAIL` | Optional override; defaults to `notify_email` in the settings table |
 
