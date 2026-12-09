@@ -1,0 +1,32 @@
+---
+import Admin from "../../layouts/Admin.astro";
+export const prerender = false;
+if (Astro.locals.admin) return Astro.redirect("/admin");
+---
+<Admin title="Log in">
+  <h1>Doctor login</h1>
+  <form class="admin-card" id="login-form" style="max-width:380px">
+    <label class="bk-field"><span>Email</span><input name="email" type="email" autocomplete="username" required /></label>
+    <label class="bk-field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
+    <button class="btn btn-primary" type="submit">Log in</button>
+  </form>
+  <script>
+    const form = document.getElementById("login-form") as HTMLFormElement;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+      });
+      if (res.ok) {
+        location.href = "/admin";
+        return;
+      }
+      const data = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+      const box = document.getElementById("admin-msg")!;
+      box.textContent = data.error?.message ?? "Login failed";
+      box.hidden = false;
+    });
+  </script>
+</Admin>

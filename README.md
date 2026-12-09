@@ -61,9 +61,17 @@ Deploys run from GitHub Actions (`.github/workflows/deploy.yml`); nobody runs Cl
    | Name | Value |
    |---|---|
    | `SESSION_SECRET` | Long random string (e.g. `openssl rand -hex 32`) |
-   | `TURNSTILE_SECRET` | Secret key of a Turnstile widget (Cloudflare → Turnstile → Add widget) |
+   | `TURNSTILE_SECRET` | Secret key of a Turnstile widget (Cloudflare → Turnstile → Add widget). Put its **site key** in GitHub → Settings → Secrets and variables → Actions → **Variables** as `TURNSTILE_SITE_KEY` |
    | `EMAIL_API_KEY`, `EMAIL_FROM` | Resend API key and a sender on a verified domain (optional; without them bookings still work, no email) |
    | `NOTIFY_EMAIL` | Optional override; defaults to `notify_email` in the settings table |
+   | `ADMIN_EMAIL`, `ADMIN_INITIAL_PASSWORD` | First admin login (password at least 10 characters). Used only while no admin exists; the first successful login creates the account. Delete both afterwards. |
+
+## Admin
+
+`/admin` (noindex, session-protected): day-by-day booking list with patient details, tap-to-call and WhatsApp,
+status buttons (pending → confirmed/cancelled, confirmed → completed/cancelled/no-show), and
+`/admin/availability` to block whole days or single slots. Sessions last 12 hours; 5 wrong passwords lock
+the account for 15 minutes. For local testing put `.dev.vars` next to `dist/server/wrangler.json` when using `npm run preview`.
 
 ## Status
 
