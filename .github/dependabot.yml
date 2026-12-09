@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule: { interval: monthly }
     open-pull-requests-limit: 5
+    ignore:
+      # @astrojs/check supports TypeScript 5 and 6 only; lift once it supports 7
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
