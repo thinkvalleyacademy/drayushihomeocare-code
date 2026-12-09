@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import ReviewForm from "../../components/islands/ReviewForm";
+import { isLang, t } from "../../i18n";
+import en from "../../i18n/en.json";
+import hi from "../../i18n/hi.json";
+import { getDb } from "../../lib/db";
+import { approvedReviews } from "../../lib/reviews";
+import { SITE } from "../../site";
+
+// Rendered on demand so newly approved reviews show without a rebuild; cached at the edge for 5 minutes.
+export const prerender = false;
+const lang = Astro.params.lang;
+if (!isLang(lang)) return new Response(null, { status: 404 });
+Astro.response.headers.set("cache-control", "public, max-age=60, s-maxage=300");
+const { items, count, average } = await approvedReviews(getDb());
+const dict = lang === "hi" ? hi : en;
+const strings = Object.fromEntries(Object.entries(dict).filter(([k]) => k.startsWith("reviews.") || k.startsWith("bk.err.")));
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+const fmtDate = (iso: string) => iso.slice(0, 10).split("-").reverse().join("/");
+const googleReady = !SITE.social.googleBusiness.includes("PLACEHOLDER");
+---
+<Base lang={lang} path="/reviews" title={`${t(lang, "reviews.title")} | ${SITE.name}`} description={t(lang, "reviews.description")}>
+  <h1>{t(lang, "reviews.title")}</h1>
+  {count > 0 ? (
+    <p class="rating-summary"><span aria-hidden="true">{"★".repeat(Math.round(average))}{"☆".repeat(5 - Math.round(average))}</span>{" "}
+      {t(lang, "reviews.summary").replace("{avg}", String(average)).replace("{count}", String(count))}</p>
+  ) : <p>{t(lang, "reviews.none")}</p>}
+  <p class="disclaimer">{t(lang, "reviews.note")}</p>
+  <ul class="review-list">
+    {items.map((r) => (
+      <li class="admin-card">
+        <p class="stars-row" aria-label={t(lang, "reviews.stars").replace("{n}", String(r.rating))}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
+        <blockquote>{r.comment}</blockquote>
+        <p class="review-by">{r.name}{r.city && `, ${r.city}`} · {fmtDate(r.created_at)}</p>
+      </li>
+    ))}
+  </ul>
+  {googleReady && <p><a class="btn btn-outline" href={SITE.social.googleBusiness} target="_blank" rel="noopener" data-track="social_click" data-track-platform="google_business">{t(lang, "reviews.google")}</a></p>}
+  <ReviewForm client:visible lang={lang} s={strings} siteKey={siteKey} />
+</Base>

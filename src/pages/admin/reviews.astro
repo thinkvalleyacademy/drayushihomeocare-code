@@ -1,0 +1,43 @@
+---
+import Admin from "../../layouts/Admin.astro";
+import { getDb } from "../../lib/db";
+import { looksLikeClaim, reviewsByStatus } from "../../lib/reviews";
+
+export const prerender = false;
+const tab = (["pending", "approved", "rejected"] as const).find((s) => s === Astro.url.searchParams.get("status")) ?? "pending";
+const items = await reviewsByStatus(getDb(), tab);
+---
+<Admin title="Reviews">
+  <h1>Reviews</h1>
+  <nav class="admin-toolbar" aria-label="Review status">
+    {(["pending", "approved", "rejected"] as const).map((s) => (
+      <a class={s === tab ? "btn btn-primary" : "btn btn-outline"} href={`/admin/reviews?status=${s}`}>{s}</a>
+    ))}
+  </nav>
+  <details class="admin-card" open={tab === "pending"}>
+    <summary><strong>Before approving, check:</strong></summary>
+    <ul>
+      <li>No cure claims, guarantees or "before/after" results</li>
+      <li>No medicine names and no names of other people or doctors</li>
+      <li>It describes the consultation experience or service only</li>
+      <li>The patient agreed to publication (the form requires it)</li>
+    </ul>
+  </details>
+  {items.length === 0 && <p class="admin-card">Nothing here.</p>}
+  <ul class="admin-list">
+    {items.map((r) => (
+      <li class="admin-card">
+        <div class="admin-row"><strong>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</strong><span>{r.name}{r.city && `, ${r.city}`}</span><small>{r.created_at.slice(0, 10)}</small></div>
+        {looksLikeClaim(r.comment) && <p class="bk-notice">Possible result or cure claim: please read carefully.</p>}
+        <p class="concern">{r.comment}</p>
+        <div class="admin-actions">
+          {r.status !== "approved" && <>
+            <button type="button" class="btn btn-primary" data-api={`/api/admin/reviews/${r.id}`} data-method="PATCH" data-body={JSON.stringify({ status: "approved" })}>Approve</button>
+            <button type="button" class="btn btn-outline" data-api={`/api/admin/reviews/${r.id}`} data-method="PATCH" data-body={JSON.stringify({ status: "approved", hideName: true })}>Approve, show initials only</button>
+          </>}
+          {r.status !== "rejected" && <button type="button" class="btn btn-outline" data-api={`/api/admin/reviews/${r.id}`} data-method="PATCH" data-body={JSON.stringify({ status: "rejected" })}>{r.status === "approved" ? "Unpublish" : "Reject"}</button>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Admin>

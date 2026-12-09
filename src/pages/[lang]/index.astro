@@ -19,6 +19,7 @@ const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
       <a class="btn btn-outline" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="hero">{t(lang, "cta.whatsapp")}</a>
     </div>
   </section>
+  <p><a href={`/${lang}/reviews`}>{t(lang, "reviews.teaser")} →</a></p>
   <section>
     <p class="placeholder">{t(lang, "placeholder")} (why homeopathy, services, how it works, reviews teaser, FAQ teaser)</p>
   </section>

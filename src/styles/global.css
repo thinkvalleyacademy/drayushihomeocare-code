@@ -88,3 +88,15 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .consent p { margin: 0; max-width: 720px; font-size: .9rem; }
 .consent-actions { display: flex; gap: .5rem; }
 .share { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-block: 1rem; }
+
+/* Reviews */
+.rating-summary { font-size: 1.1rem; }
+.rating-summary span, .stars-row, .star span[aria-hidden] { color: #c58b00; letter-spacing: .1em; }
+.review-list { list-style: none; padding: 0; }
+.review-list blockquote { margin: .25rem 0; font-size: 1.05rem; }
+.review-by { color: var(--c-muted); font-size: .9rem; margin: 0; }
+.stars { border: 0; padding: 0; }
+.stars legend { font-weight: 600; margin-bottom: .25rem; }
+.star { display: inline-block; font-size: 1.75rem; cursor: pointer; min-width: 44px; text-align: center; }
+.star input { position: absolute; opacity: 0; }
+.star input:focus-visible + span { outline: 2px solid var(--c-primary); }

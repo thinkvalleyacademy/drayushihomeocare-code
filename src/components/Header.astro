@@ -6,7 +6,7 @@ interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const nav = [
   ["", "nav.home"], ["/about", "nav.about"], ["/services", "nav.services"],
-  ["/blog", "nav.blog"], ["/faq", "nav.faq"], ["/contact", "nav.contact"],
+  ["/blog", "nav.blog"], ["/reviews", "nav.reviews"], ["/faq", "nav.faq"], ["/contact", "nav.contact"],
 ] as const;
 ---
 <header class="site-header">
