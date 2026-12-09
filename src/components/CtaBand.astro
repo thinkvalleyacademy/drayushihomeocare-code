@@ -1,0 +1,24 @@
+---
+import { t, type Lang } from "../i18n";
+import { copy } from "../content/copy";
+import { waLink } from "../lib/whatsapp";
+import { SITE } from "../site";
+import Icon from "./Icon.astro";
+interface Props { lang: Lang; location: string }
+const { lang, location } = Astro.props;
+const c = copy(lang).home;
+---
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>{c.ctaTitle}</h2>
+        <p>{c.ctaText}</p>
+      </div>
+      <div class="hero-actions" style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <a class="btn btn-primary btn-lg" href={`/${lang}/book`} data-track="cta_click" data-track-location={location}>{t(lang, "cta.book")} <Icon name="arrow" size={18} /></a>
+        <a class="btn btn-outline btn-lg" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location={location}>{t(lang, "cta.whatsapp")}</a>
+      </div>
+    </div>
+  </div>
+</section>

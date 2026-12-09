@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
 import ReviewForm from "../../components/islands/ReviewForm";
 import { isLang, t } from "../../i18n";
 import en from "../../i18n/en.json";
@@ -20,14 +21,15 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000000000000
 const fmtDate = (iso: string) => iso.slice(0, 10).split("-").reverse().join("/");
 const googleReady = !SITE.social.googleBusiness.includes("PLACEHOLDER");
 ---
-<Base lang={lang} path="/reviews" title={`${t(lang, "reviews.title")} | ${SITE.name}`} description={t(lang, "reviews.description")}>
-  <h1>{t(lang, "reviews.title")}</h1>
+<Base lang={lang} path="/reviews" bare title={`${t(lang, "reviews.title")} | ${SITE.name}`} description={t(lang, "reviews.description")}>
+  <PageHead title={t(lang, "reviews.title")} lead={t(lang, "reviews.description")} />
+  <section class="section" style="padding-top:1.5rem"><div class="container">
   {count > 0 ? (
     <p class="rating-summary"><span aria-hidden="true">{"★".repeat(Math.round(average))}{"☆".repeat(5 - Math.round(average))}</span>{" "}
       {t(lang, "reviews.summary").replace("{avg}", String(average)).replace("{count}", String(count))}</p>
   ) : <p>{t(lang, "reviews.none")}</p>}
   <p class="disclaimer">{t(lang, "reviews.note")}</p>
-  <ul class="review-list">
+  <ul class="review-list grid grid-2">
     {items.map((r) => (
       <li class="admin-card">
         <p class="stars-row" aria-label={t(lang, "reviews.stars").replace("{n}", String(r.rating))}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
@@ -38,4 +40,5 @@ const googleReady = !SITE.social.googleBusiness.includes("PLACEHOLDER");
   </ul>
   {googleReady && <p><a class="btn btn-outline" href={SITE.social.googleBusiness} target="_blank" rel="noopener" data-track="social_click" data-track-platform="google_business">{t(lang, "reviews.google")}</a></p>}
   <ReviewForm client:visible lang={lang} s={strings} siteKey={siteKey} />
+  </div></section>
 </Base>

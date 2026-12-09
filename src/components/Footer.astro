@@ -4,22 +4,44 @@ import Disclaimer from "./Disclaimer.astro";
 import { SITE } from "../site";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const social = Object.entries(SITE.social);
+const social = Object.entries(SITE.social).filter(([, href]) => !href.includes("PLACEHOLDER"));
+const label: Record<string, string> = { instagram: "Instagram", youtube: "YouTube", facebook: "Facebook", googleBusiness: "Google" };
 ---
 <footer class="site-footer">
   <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand">{SITE.name}</span>
+        <p>{SITE.doctor} · {SITE.qualifications}</p>
+        <p>{t(lang, "contact.timing")}</p>
+        {social.length > 0 && (
+          <p>{social.map(([platform, href], i) => <>{i > 0 && " · "}<a href={href} target="_blank" rel="noopener" data-track="social_click" data-track-platform={platform}>{label[platform]}</a></>)}</p>
+        )}
+      </div>
+      <div>
+        <h3>{t(lang, "footer.explore")}</h3>
+        <ul>
+          <li><a href={`/${lang}/book`}>{t(lang, "nav.book")}</a></li>
+          <li><a href={`/${lang}/conditions`}>{t(lang, "nav.conditions")}</a></li>
+          <li><a href={`/${lang}/reviews`}>{t(lang, "nav.reviews")}</a></li>
+          <li><a href={`/${lang}/blog`}>{t(lang, "nav.blog")}</a></li>
+          <li><a href={`/${lang}/faq`}>{t(lang, "nav.faq")}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>{t(lang, "nav.contact")}</h3>
+        <ul>
+          <li><a href={`tel:${SITE.phoneE164}`} data-track="call_click" data-track-location="footer">{SITE.phoneDisplay}</a></li>
+          <li><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="footer">WhatsApp</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a href={`/${lang}/legal/privacy`}>{t(lang, "legal.privacy")}</a></li>
+          <li><a href={`/${lang}/legal/terms`}>{t(lang, "legal.terms")}</a></li>
+          <li><a href={`/${lang}/legal/disclaimer`}>{t(lang, "legal.disclaimer")}</a></li>
+          <li><a href="#" data-consent-open>{t(lang, "consent.settings")}</a></li>
+        </ul>
+      </div>
+    </div>
     <Disclaimer lang={lang} />
-    <ul class="social">
-      {social.map(([platform, href]) => (
-        <li><a href={href} target="_blank" rel="noopener" data-track="social_click" data-track-platform={platform}>{platform}</a></li>
-      ))}
-    </ul>
-    <ul class="legal">
-      <li><a href={`/${lang}/legal/privacy`}>{t(lang, "legal.privacy")}</a></li>
-      <li><a href={`/${lang}/legal/terms`}>{t(lang, "legal.terms")}</a></li>
-      <li><a href={`/${lang}/legal/disclaimer`}>{t(lang, "legal.disclaimer")}</a></li>
-      <li><a href="#" data-consent-open>{t(lang, "consent.settings")}</a></li>
-    </ul>
     <p class="copyright">© {new Date().getFullYear()} {SITE.name}. {t(lang, "footer.rights")}</p>
   </div>
 </footer>

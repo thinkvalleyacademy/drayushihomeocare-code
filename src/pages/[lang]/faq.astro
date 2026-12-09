@@ -1,13 +1,22 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import CtaBand from "../../components/CtaBand.astro";
 import { langPaths, t, type Lang } from "../../i18n";
+import { copy } from "../../content/copy";
 import { SITE } from "../../site";
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
+const faq = copy(lang).faq;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 ---
-<Base lang={lang} path="/faq" title={`${t(lang, "faq.title")} | ${SITE.name}`} description={t(lang, "faq.description")}>
-  <h1>{t(lang, "faq.title")}</h1>
-  <p class="placeholder">{t(lang, "placeholder")}</p>
-  <p><a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="faq">{t(lang, "cta.book")}</a></p>
+<Base lang={lang} path="/faq" bare title={`${t(lang, "faq.title")} | ${SITE.name}`} description={t(lang, "faq.description")} jsonLd={[jsonLd]}>
+  <PageHead title={t(lang, "faq.title")} lead={t(lang, "faq.description")} />
+  <section class="section"><div class="container faq">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></section>
+  <CtaBand lang={lang} location="faq" />
 </Base>

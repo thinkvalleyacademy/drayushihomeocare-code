@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+import Icon from "../../../components/Icon.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import { langPaths, t, type Lang } from "../../../i18n";
+import { copy } from "../../../content/copy";
+import { SITE } from "../../../site";
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const c = copy(lang).conditions;
+const items = (await getCollection("conditions")).filter((e) => e.data.lang === lang).sort((a, b) => a.data.order - b.data.order);
+---
+<Base lang={lang} path="/conditions" bare title={`${t(lang, "conditions.title")} | ${SITE.name}`} description={t(lang, "conditions.description")}>
+  <PageHead title={c.title} lead={c.intro} />
+  <section class="section">
+    <div class="container grid grid-3">
+      {items.map((e) => (
+        <a class="card" href={`/${lang}/conditions/${e.id.split("/").pop()}`}>
+          <div class="card-icon"><Icon name={e.data.icon} /></div>
+          <h3>{e.data.title}</h3>
+          <p>{e.data.description}</p>
+          <span class="card-link">{t(lang, "common.readMore")} <Icon name="arrow" size={16} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand lang={lang} location="conditions" />
+</Base>

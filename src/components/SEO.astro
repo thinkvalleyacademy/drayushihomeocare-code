@@ -12,7 +12,7 @@ interface Props {
   jsonLd?: object[];
   noindex?: boolean;
 }
-const { title, description, path, lang, image = "/og/default.jpg", type = "website", jsonLd = [], noindex = false } = Astro.props;
+const { title, description, path, lang, image = "/og/default.png", type = "website", jsonLd = [], noindex = false } = Astro.props;
 const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const href = (l: Lang) => `${base}/${l}${path}${path === "" ? "/" : ""}`;
 const url = href(lang);

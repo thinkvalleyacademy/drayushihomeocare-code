@@ -15,7 +15,7 @@
   "whatsapp.greeting": "Hello Dr. Ayushi, I would like to know about an online consultation.",
   "home.title": "Dr. Ayushi HomeoCare | Online Homeopathy Consultation",
   "home.description": "Book an online homeopathic consultation (video or audio) with Dr. Ayushi Kanojia, BHMS, MD (Homeopathy). Daily 3 PM to 6 PM IST.",
-  "home.heroTitle": "Gentle homeopathic care, from home",
+  "home.heroTitle": "Gentle homeopathic care, from the comfort of home",
   "home.heroText": "Video and audio consultations with Dr. Ayushi Kanojia, every day from 3 PM to 6 PM (IST).",
   "home.credentials": "BHMS, MD (Homeopathy) · NIH Kolkata · Resident Medical Officer, Govt. of Uttar Pradesh",
   "about.title": "About Dr. Ayushi Kanojia",
@@ -108,5 +108,14 @@
   "reviews.thanks": "Thank you! Your review will appear after the clinic checks it.",
   "reviews.stars": "{n} stars",
   "reviews.teaser": "Read patient reviews",
-  "nav.reviews": "Reviews"
+  "nav.reviews": "Reviews",
+  "site.short": "Online homeopathy",
+  "nav.conditions": "Health concerns",
+  "footer.explore": "Explore",
+  "cta.bookShort": "Book",
+  "home.ctaSecondary": "How it works",
+  "conditions.title": "Health concerns",
+  "conditions.description": "How an online homeopathic consultation works for common health concerns, and what to prepare. General information only.",
+  "common.readMore": "Read more",
+  "common.draft": "Draft text, awaiting the doctor's review."
 }

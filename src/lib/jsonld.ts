@@ -6,7 +6,7 @@ export const physicianJsonLd = (base: string, lang: "hi" | "en") => ({
   "@type": "Physician",
   name: SITE.name,
   url: `${base}/${lang}/`,
-  image: `${base}/og/default.jpg`,
+  image: `${base}/og/default.png`,
   description: "Online homeopathic consultation by Dr. Ayushi Kanojia (BHMS, MD Homeopathy).",
   telephone: "+91-6390189753",
   email: SITE.email,

@@ -12,6 +12,7 @@ const conditions = defineCollection({
     lang: z.enum(["hi", "en"]),
     order: z.number().default(0),
     placeholder: z.boolean().default(false),
+    icon: z.string().default("leaf"),
   }),
 });
 

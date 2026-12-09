@@ -1,17 +1,29 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Icon from "../../components/Icon.astro";
 import { langPaths, t, type Lang } from "../../i18n";
+import { copy } from "../../content/copy";
+import { physicianJsonLd } from "../../lib/jsonld";
+import { waLink } from "../../lib/whatsapp";
 import { SITE } from "../../site";
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
+const c = copy(lang).contact;
+const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 ---
-<Base lang={lang} path="/contact" title={`${t(lang, "contact.title")} | ${SITE.name}`} description={t(lang, "contact.description")}>
-  <h1>{t(lang, "contact.title")}</h1>
-  <ul>
-    <li><a href={`tel:${SITE.phoneE164}`} data-track="call_click" data-track-location="contact">{SITE.phoneDisplay}</a></li>
-    <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-    <li>{t(lang, "contact.timing")}</li>
-  </ul>
-  <p><a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="contact">{t(lang, "cta.book")}</a></p>
+<Base lang={lang} path="/contact" bare title={`${t(lang, "contact.title")} | ${SITE.name}`} description={t(lang, "contact.description")} jsonLd={[physicianJsonLd(base, lang)]}>
+  <PageHead title={t(lang, "contact.title")} lead={c.lead} />
+  <section class="section">
+    <div class="container grid grid-3">
+      <div class="card contact-item"><div class="card-icon"><Icon name="phone" /></div><div><h3>{c.phoneTitle}</h3>
+        <a href={`tel:${SITE.phoneE164}`} data-track="call_click" data-track-location="contact">{SITE.phoneDisplay}</a>
+        <p class="muted" style="margin-top:.5rem">{c.whatsappNote}</p>
+        <a class="btn btn-wa" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="contact">{t(lang, "cta.whatsapp")}</a></div></div>
+      <div class="card contact-item"><div class="card-icon"><Icon name="clock" /></div><div><h3>{c.hoursTitle}</h3><p>{t(lang, "contact.timing")}</p>
+        <a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="contact">{t(lang, "cta.book")}</a></div></div>
+      <div class="card contact-item"><div class="card-icon"><Icon name="mail" /></div><div><h3>{c.emailTitle}</h3><a href={`mailto:${SITE.email}`} style="word-break:break-all">{SITE.email}</a></div></div>
+    </div>
+  </section>
 </Base>
