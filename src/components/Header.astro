@@ -3,8 +3,8 @@ import { t, type Lang } from "../i18n";
 import LangSwitch from "./LangSwitch.astro";
 import Icon from "./Icon.astro";
 import { SITE } from "../site";
-interface Props { lang: Lang; path: string }
-const { lang, path } = Astro.props;
+interface Props { lang: Lang; path: string; switchHref?: string }
+const { lang, path, switchHref } = Astro.props;
 const nav = [
   ["/about", "nav.about"], ["/services", "nav.services"], ["/conditions", "nav.conditions"],
   ["/reviews", "nav.reviews"], ["/blog", "nav.blog"], ["/faq", "nav.faq"], ["/contact", "nav.contact"],
@@ -21,7 +21,7 @@ const current = (p: string) => (path === p || path.startsWith(`${p}/`) ? "page" 
       <ul>{nav.map(([p, key]) => <li><a href={`/${lang}${p}`} aria-current={current(p)}>{t(lang, key)}</a></li>)}</ul>
     </nav>
     <div class="header-actions">
-      <LangSwitch lang={lang} path={path} />
+      <LangSwitch lang={lang} path={path} href={switchHref} />
       <a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="header">
         <Icon name="video" size={18} /><span class="btn-book-label">{t(lang, "nav.book")}</span>
       </a>

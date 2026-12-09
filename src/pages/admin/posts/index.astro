@@ -1,0 +1,35 @@
+---
+import Admin from "../../../layouts/Admin.astro";
+import { adminList } from "../../../lib/blog";
+import { getDb } from "../../../lib/db";
+
+export const prerender = false;
+const posts = await adminList(getDb());
+const groups = new Map<string, number>();
+for (const p of posts) groups.set(p.translation_group, (groups.get(p.translation_group) ?? 0) + 1);
+---
+<Admin title="Blog">
+  <div class="admin-row"><h1>Blog posts</h1><a class="btn btn-primary" href="/admin/posts/new">New post</a></div>
+  <p class="muted">Write in Markdown. Posts stay drafts until you publish them. Link the Hindi and English versions of the same article so search engines and the language switch connect them.</p>
+  {posts.length === 0 && <p class="admin-card">No posts yet.</p>}
+  <table class="admin-table">
+    <thead><tr><th>Title</th><th>Lang</th><th>Status</th><th>Translation</th><th>Updated</th><th></th></tr></thead>
+    <tbody>
+      {posts.map((p) => (
+        <tr>
+          <td><a href={`/admin/posts/${p.id}`}>{p.title}</a><br /><small class="muted">/{p.lang}/blog/{p.slug}</small></td>
+          <td>{p.lang.toUpperCase()}</td>
+          <td><span class:list={["badge", p.status === "published" && "badge-live"]}>{p.status}</span></td>
+          <td>{(groups.get(p.translation_group) ?? 0) > 1 ? "Linked" : "None"}</td>
+          <td><small>{p.updated_at.slice(0, 16).replace("T", " ")} UTC</small></td>
+          <td><div class="admin-actions">
+            {p.status === "published"
+              ? <><a class="btn btn-outline" href={`/${p.lang}/blog/${p.slug}`} target="_blank" rel="noopener">View</a>
+                 <button type="button" class="btn btn-outline" data-api={`/api/admin/posts/${p.id}/publish`} data-body={JSON.stringify({ published: false })}>Unpublish</button></>
+              : <button type="button" class="btn btn-primary" data-api={`/api/admin/posts/${p.id}/publish`} data-body={JSON.stringify({ published: true })} data-confirm="Publish this post? Check it has no cure claims or medicine advice.">Publish</button>}
+          </div></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Admin>

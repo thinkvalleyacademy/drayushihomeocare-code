@@ -11,20 +11,27 @@ interface Props {
   type?: "website" | "article";
   jsonLd?: object[];
   noindex?: boolean;
+  /** Per-language paths when they differ (blog posts). A missing language gets no hreflang link. */
+  alternates?: Partial<Record<Lang, string>>;
 }
-const { title, description, path, lang, image = "/og/default.png", type = "website", jsonLd = [], noindex = false } = Astro.props;
+const { title, description, path, lang, image = "/og/default.png", type = "website", jsonLd = [], noindex = false, alternates } = Astro.props;
 const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
-const href = (l: Lang) => `${base}/${l}${path}${path === "" ? "/" : ""}`;
-const url = href(lang);
+const href = (l: Lang) => {
+  if (alternates) return alternates[l] ? `${base}${alternates[l]}` : null;
+  return `${base}/${l}${path}${path === "" ? "/" : ""}`;
+};
+const url = href(lang) ?? `${base}/${lang}${path}`;
 const alt = otherLang(lang);
+const altUrl = href(alt);
+const xDefault = href("hi") ?? url;
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={url} />
 <link rel="alternate" hreflang={htmlLang(lang)} href={url} />
-<link rel="alternate" hreflang={htmlLang(alt)} href={href(alt)} />
-<link rel="alternate" hreflang="x-default" href={href("hi")} />
+{altUrl && <link rel="alternate" hreflang={htmlLang(alt)} href={altUrl} />}
+<link rel="alternate" hreflang="x-default" href={xDefault} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={type} />

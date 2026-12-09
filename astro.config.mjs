@@ -17,13 +17,17 @@ export default defineConfig({
     preact(),
     sitemap({
       filter: (page) => !page.includes("/admin") && !page.includes("/api/"),
+      // Blog posts live in D1, so they get their own on-demand sitemap.
+      customSitemaps: [`${SITE.replace(/\/$/, "")}/sitemap-blog.xml`],
       i18n: { defaultLocale: "hi", locales: { hi: "hi-IN", en: "en-IN" } },
     }),
   ],
   i18n: {
     locales: ["hi", "en"],
     defaultLocale: "hi", // default language to be confirmed with the doctor (BRD open question 6)
-    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
+    // Manual: language prefixes come from src/pages/[lang]/. Astro's automatic i18n middleware would
+    // 404 every on-demand page without a language prefix, which broke /admin/login and the admin pages.
+    routing: "manual",
   },
   trailingSlash: "ignore",
 });

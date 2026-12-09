@@ -15,10 +15,14 @@ interface Props {
   type?: "website" | "article";
   jsonLd?: object[];
   image?: string;
+  noindex?: boolean;
+  alternates?: Partial<Record<Lang, string>>;
+  /** Language switch target when the other language's URL differs */
+  switchHref?: string;
   /** Full-width page that manages its own sections */
   bare?: boolean;
 }
-const { lang, path, bare = false, ...seo } = Astro.props;
+const { lang, path, bare = false, switchHref, ...seo } = Astro.props;
 ---
 <!doctype html>
 <html lang={htmlLang(lang)}>
@@ -32,7 +36,7 @@ const { lang, path, bare = false, ...seo } = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header lang={lang} path={path} />
+    <Header lang={lang} path={path} switchHref={switchHref} />
     <main id="main" class:list={[!bare && "container page"]}><slot /></main>
     <Footer lang={lang} />
     <WhatsAppFab lang={lang} />

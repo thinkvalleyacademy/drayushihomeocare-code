@@ -298,3 +298,57 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .brand > span:last-child { white-space: nowrap; }
 .menu-toggle, .header-actions > * { flex: none; }
 .header-actions { flex: none; }
+
+/* Blog */
+.post-grid { list-style: none; padding: 0; margin: 0; }
+.post-grid > li { display: flex; }
+.post-card { padding: 0; overflow: hidden; display: flex !important; flex-direction: column; width: 100%; }
+.post-card img, .post-cover-fallback { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; display: block; }
+.post-cover-fallback { display: grid; place-items: center; background: linear-gradient(135deg, var(--c-primary-50), var(--c-accent-50)); color: var(--c-primary); font-weight: 650; }
+.post-card-body { padding: 1.2rem 1.3rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+.post-card-body .eyebrow { align-self: flex-start; margin-bottom: .6rem; }
+.post-card h2, .post-card h3 { font-size: 1.15rem; margin: 0 0 .4rem; line-height: 1.35; }
+.post-card .muted { margin: 0 0 .8rem; }
+.post-meta { color: var(--c-muted); font-size: .88rem; margin: .5rem 0 0; margin-top: auto; }
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 2.5rem; align-items: start; }
+.post-aside { position: sticky; top: 6rem; display: grid; gap: 1rem; }
+.post-aside h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.post-cover { width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 1.25rem; }
+.reviewed-by { display: inline-block; background: var(--c-primary-50); color: var(--c-primary); font-size: .88rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; }
+.toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; font-size: .93rem; }
+.toc a { text-decoration: none; color: var(--c-text); }
+.toc a:hover { color: var(--c-primary); text-decoration: underline; }
+.toc .toc-d3 { padding-left: .9rem; font-size: .88rem; }
+.book-box { background: var(--c-primary-50); border-color: #cfe1d9; }
+.book-box .btn { width: 100%; }
+.prose img { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+.prose table { border-collapse: collapse; width: 100%; }
+.prose th, .prose td { border: 1px solid var(--c-border); padding: .4rem .6rem; text-align: left; }
+.prose h2, .prose h3 { scroll-margin-top: 6rem; }
+@media (max-width: 960px) {
+  .post-layout { grid-template-columns: 1fr; }
+  .post-aside { position: static; }
+}
+.not-found { text-align: center; padding-block: 5rem; }
+.not-found-links { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+
+/* Admin blog */
+.badge-live { background: #dff3e6; }
+.admin-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius); overflow: hidden; }
+.admin-table th, .admin-table td { padding: .6rem .7rem; border-bottom: 1px solid var(--c-border); text-align: left; vertical-align: top; }
+.admin-table th { background: var(--c-bg); font-size: .85rem; }
+@media (max-width: 760px) { .admin-table { display: block; overflow-x: auto; } }
+.post-editor label { display: grid; gap: .3rem; font-weight: 600; margin-bottom: .9rem; }
+.post-editor input, .post-editor select, .post-editor textarea { font: inherit; font-weight: 400; padding: .55rem .65rem; border: 1px solid var(--c-border); border-radius: 8px; min-height: 44px; width: 100%; }
+.post-editor .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92rem; line-height: 1.5; }
+.btn.danger { border-color: #b3261e; color: #b3261e; }
+
+/* Admin header and spacing */
+body.admin .site-header nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: 0; padding: 0; align-items: center; }
+body.admin .site-header nav a, body.admin .site-header .linklike { text-decoration: none; font-weight: 600; color: var(--c-text); }
+body.admin .site-header nav a:hover, body.admin .site-header .linklike:hover { color: var(--c-primary); }
+body.admin .header-row { min-height: 64px; }
+body.admin main.container { padding-block: 1.5rem 3rem; }
+.admin-row h1 { margin: 0; }
+.admin-row + p, .admin-row + .admin-card, .admin-row + form { margin-top: 1rem; }
+.admin-table .btn { padding: .45rem .9rem; min-height: 40px; font-size: .9rem; }
