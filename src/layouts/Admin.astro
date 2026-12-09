@@ -1,0 +1,37 @@
+---
+import "../styles/global.css";
+interface Props { title: string }
+const { title } = Astro.props;
+const admin = Astro.locals.admin;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} | Admin</title>
+    <!-- No analytics or Clarity on admin pages (LLD section 8.3) -->
+  </head>
+  <body class="admin">
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="/admin" class="brand">HomeoCare Admin</a>
+        {admin && (
+          <nav aria-label="Admin">
+            <ul>
+              <li><a href="/admin">Bookings</a></li>
+              <li><a href="/admin/availability">Block days and slots</a></li>
+              <li><button type="button" class="linklike" data-api="/api/admin/logout" data-method="POST" data-next="/admin/login">Log out</button></li>
+            </ul>
+          </nav>
+        )}
+      </div>
+    </header>
+    <main class="container">
+      <p id="admin-msg" class="bk-notice" role="alert" hidden></p>
+      <slot />
+    </main>
+    <script src="../scripts/admin.ts"></script>
+  </body>
+</html>

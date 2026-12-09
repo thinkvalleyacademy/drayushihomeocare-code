@@ -67,3 +67,17 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .bk-done-title { font-size: 1.25rem; font-weight: 700; color: var(--c-primary); }
 .bk-done dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
 .bk-done dd { margin: 0; }
+
+/* Admin */
+.admin-card { background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; }
+.admin-list { list-style: none; padding: 0; }
+.admin-row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.admin-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.admin-toolbar input { min-height: 44px; padding: .4rem; font: inherit; border: 1px solid var(--c-border); border-radius: 8px; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.badge { font-size: .75rem; padding: .1rem .5rem; border-radius: 99px; background: #eef2ef; text-transform: uppercase; letter-spacing: .03em; }
+.status-confirmed .badge { background: #dff3e6; }
+.status-cancelled, .status-no_show { opacity: .65; }
+.concern { white-space: pre-wrap; background: var(--c-bg); padding: .5rem; border-radius: 6px; }
+.linklike { background: none; border: 0; color: var(--c-primary); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.bk-slot.is-blocked { background: #fdecea; border-color: #b3261e; }
