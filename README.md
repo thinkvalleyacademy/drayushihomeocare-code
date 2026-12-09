@@ -66,6 +66,14 @@ Deploys run from GitHub Actions (`.github/workflows/deploy.yml`); nobody runs Cl
    | `NOTIFY_EMAIL` | Optional override; defaults to `notify_email` in the settings table |
    | `ADMIN_EMAIL`, `ADMIN_INITIAL_PASSWORD` | First admin login (password at least 10 characters). Used only while no admin exists; the first successful login creates the account. Delete both afterwards. |
 
+## Analytics (consent-gated)
+
+GA4 and Microsoft Clarity load only after the visitor presses Accept on the banner (cookie `ahc_consent`, 180 days).
+Set GitHub repository **variables** `GA_MEASUREMENT_ID` (G-…) and `CLARITY_PROJECT_ID`; with neither set, no banner
+and no analytics. Events (LLD 8.2) come from `data-track` attributes and `window.ahcTrack`; params are allow-listed
+and page URLs keep only `utm_*`. In GA, mark `booking_submitted`, `whatsapp_click` and `call_click` as key events.
+In Clarity, enable masking ("Strict" or "Balanced"); the booking form also carries `data-clarity-mask`.
+
 ## Admin
 
 `/admin` (noindex, session-protected): day-by-day booking list with patient details, tap-to-call and WhatsApp,

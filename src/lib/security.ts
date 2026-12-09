@@ -1,7 +1,7 @@
 /** Security headers (LLD section 11.1). CSP allows only the third parties the site actually uses. */
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://challenges.cloudflare.com",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms",
   "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms",
   "style-src 'self' 'unsafe-inline'",

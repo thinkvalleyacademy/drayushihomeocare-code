@@ -81,3 +81,10 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .concern { white-space: pre-wrap; background: var(--c-bg); padding: .5rem; border-radius: 6px; }
 .linklike { background: none; border: 0; color: var(--c-primary); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
 .bk-slot.is-blocked { background: #fdecea; border-color: #b3261e; }
+
+/* Consent banner (fixed, so it causes no layout shift) and share */
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #fff; border-top: 1px solid var(--c-border); box-shadow: 0 -4px 16px rgb(0 0 0 / .08); padding: .75rem 1rem; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: center; }
+.consent[hidden] { display: none; }
+.consent p { margin: 0; max-width: 720px; font-size: .9rem; }
+.consent-actions { display: flex; gap: .5rem; }
+.share { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-block: 1rem; }

@@ -18,6 +18,7 @@ const social = Object.entries(SITE.social);
       <li><a href={`/${lang}/legal/privacy`}>{t(lang, "legal.privacy")}</a></li>
       <li><a href={`/${lang}/legal/terms`}>{t(lang, "legal.terms")}</a></li>
       <li><a href={`/${lang}/legal/disclaimer`}>{t(lang, "legal.disclaimer")}</a></li>
+      <li><a href="#" data-consent-open>{t(lang, "consent.settings")}</a></li>
     </ul>
     <p class="copyright">© {new Date().getFullYear()} {SITE.name}. {t(lang, "footer.rights")}</p>
   </div>

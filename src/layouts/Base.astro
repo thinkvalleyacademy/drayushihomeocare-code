@@ -4,6 +4,7 @@ import SEO from "../components/SEO.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import WhatsAppFab from "../components/WhatsAppFab.astro";
+import ConsentBanner from "../components/ConsentBanner.astro";
 import { htmlLang, type Lang } from "../i18n";
 
 interface Props {
@@ -31,6 +32,6 @@ const { lang, path, ...seo } = Astro.props;
     <main id="main" class="container"><slot /></main>
     <Footer lang={lang} />
     <WhatsAppFab lang={lang} />
-    <!-- Consent banner and consent-gated analytics arrive in week 4 (LLD section 8). -->
+    <ConsentBanner lang={lang} />
   </body>
 </html>

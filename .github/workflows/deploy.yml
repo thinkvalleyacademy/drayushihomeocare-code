@@ -62,6 +62,9 @@ jobs:
         env:
           # Public Turnstile site key (repository variable, not a secret). Empty → test key.
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          # Analytics IDs (repository variables). Empty → no analytics and no consent banner.
+          PUBLIC_GA_ID: ${{ vars.GA_MEASUREMENT_ID }}
+          PUBLIC_CLARITY_ID: ${{ vars.CLARITY_PROJECT_ID }}
 
       - name: Deploy production
         if: steps.secrets.outputs.ready == 'true' && github.event_name != 'pull_request'

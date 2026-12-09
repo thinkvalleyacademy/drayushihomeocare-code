@@ -1,0 +1,14 @@
+---
+import { t, type Lang } from "../i18n";
+import { taggedUrl } from "../lib/analytics";
+interface Props { lang: Lang; url: string; title: string; pageType?: string }
+const { lang, url, title, pageType = "page" } = Astro.props;
+const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${taggedUrl(url, "whatsapp")}`)}`;
+const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(taggedUrl(url, "facebook"))}`;
+---
+<div class="share" role="group" aria-label={t(lang, "share.label")}>
+  <span>{t(lang, "share.label")}:</span>
+  <a href={wa} target="_blank" rel="noopener" data-track="share_click" data-track-platform="whatsapp" data-track-page-type={pageType}>{t(lang, "share.whatsapp")}</a>
+  <a href={fb} target="_blank" rel="noopener" data-track="share_click" data-track-platform="facebook" data-track-page-type={pageType}>{t(lang, "share.facebook")}</a>
+  <button type="button" class="linklike" data-copy-url={taggedUrl(url, "copy_link")} data-copied={t(lang, "share.copied")} data-track="share_click" data-track-platform="copy" data-track-page-type={pageType}>{t(lang, "share.copy")}</button>
+</div>
