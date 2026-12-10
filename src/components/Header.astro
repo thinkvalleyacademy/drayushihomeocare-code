@@ -1,28 +1,38 @@
 ---
 import { t, type Lang } from "../i18n";
 import LangSwitch from "./LangSwitch.astro";
+import Icon from "./Icon.astro";
 import { SITE } from "../site";
-interface Props { lang: Lang; path: string }
-const { lang, path } = Astro.props;
+interface Props { lang: Lang; path: string; switchHref?: string }
+const { lang, path, switchHref } = Astro.props;
 const nav = [
-  ["", "nav.home"], ["/about", "nav.about"], ["/services", "nav.services"],
-  ["/blog", "nav.blog"], ["/faq", "nav.faq"], ["/contact", "nav.contact"],
+  ["/about", "nav.about"], ["/services", "nav.services"], ["/conditions", "nav.conditions"],
+  ["/reviews", "nav.reviews"], ["/blog", "nav.blog"], ["/faq", "nav.faq"], ["/contact", "nav.contact"],
 ] as const;
+const current = (p: string) => (path === p || path.startsWith(`${p}/`) ? "page" : undefined);
 ---
 <header class="site-header">
   <div class="container header-row">
-    <a href={`/${lang}/`} class="brand">{SITE.name}</a>
-    <nav aria-label="Main">
-      <ul>
-        {nav.map(([p, key]) => (
-          <li><a href={`/${lang}${p || "/"}`} aria-current={p === path ? "page" : undefined}>{t(lang, key)}</a></li>
-        ))}
-      </ul>
+    <a href={`/${lang}/`} class="brand" aria-label={SITE.name}>
+      <span class="brand-mark" aria-hidden="true">AH</span>
+      <span>{SITE.name}<small>{t(lang, "site.short")}</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>{nav.map(([p, key]) => <li><a href={`/${lang}${p}`} aria-current={current(p)}>{t(lang, key)}</a></li>)}</ul>
     </nav>
     <div class="header-actions">
-      <a class="tel" href={`tel:${SITE.phoneE164}`} data-track="call_click" data-track-location="header">{t(lang, "cta.call")}</a>
-      <LangSwitch lang={lang} path={path} />
-      <a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="header">{t(lang, "nav.book")}</a>
+      <LangSwitch lang={lang} path={path} href={switchHref} />
+      <a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="header">
+        <Icon name="video" size={18} /><span class="btn-book-label">{t(lang, "nav.book")}</span>
+      </a>
+      <details class="menu-toggle">
+        <summary aria-label="Menu"><Icon name="menu" /></summary>
+        <nav class="mobile-nav" aria-label="Mobile">
+          <a href={`/${lang}/`}>{t(lang, "nav.home")}</a>
+          {nav.map(([p, key]) => <a href={`/${lang}${p}`} aria-current={current(p)}>{t(lang, key)}</a>)}
+          <a href={`tel:${SITE.phoneE164}`} data-track="call_click" data-track-location="menu">{t(lang, "cta.call")}: {SITE.phoneDisplay}</a>
+        </nav>
+      </details>
     </div>
   </div>
 </header>

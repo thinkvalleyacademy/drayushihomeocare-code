@@ -17,6 +17,8 @@ export default defineConfig({
     preact(),
     sitemap({
       filter: (page) => !page.includes("/admin") && !page.includes("/api/"),
+      // Blog posts live in D1, so they get their own on-demand sitemap.
+      customSitemaps: [`${SITE.replace(/\/$/, "")}/sitemap-blog.xml`],
       i18n: { defaultLocale: "hi", locales: { hi: "hi-IN", en: "en-IN" } },
     }),
   ],

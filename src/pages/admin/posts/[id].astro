@@ -1,0 +1,92 @@
+---
+import Admin from "../../../layouts/Admin.astro";
+import { adminList, getPost, type Post } from "../../../lib/blog";
+import { getDb } from "../../../lib/db";
+
+export const prerender = false;
+const db = getDb();
+const isNew = Astro.params.id === "new";
+const post: Post | null = isNew ? null : /^\d+$/.test(Astro.params.id ?? "") ? await getPost(db, Number(Astro.params.id)) : null;
+if (!isNew && !post) return Astro.redirect("/admin/posts", 302);
+const all = await adminList(db);
+const lang = post?.lang ?? (Astro.url.searchParams.get("lang") === "en" ? "en" : "hi");
+// Candidates to link as the other-language version: posts in the other language.
+const others = all.filter((p) => p.id !== post?.id && p.lang !== lang);
+const linkedTo = post ? all.find((p) => p.id !== post.id && p.translation_group === post.translation_group) : undefined;
+const api = isNew ? "/api/admin/posts" : `/api/admin/posts/${post!.id}`;
+---
+<Admin title={isNew ? "New post" : "Edit post"}>
+  <p><a href="/admin/posts">← All posts</a></p>
+  <div class="admin-row">
+    <h1>{isNew ? "New post" : "Edit post"}</h1>
+    {post && <span class:list={["badge", post.status === "published" && "badge-live"]}>{post.status}</span>}
+  </div>
+  <form class="admin-card post-editor" data-api={api} data-method={isNew ? "POST" : "PUT"}>
+    <div class="grid grid-2">
+      <label>Language
+        <select name="lang" required>
+          <option value="hi" selected={lang === "hi"}>Hindi</option>
+          <option value="en" selected={lang === "en"}>English</option>
+        </select>
+      </label>
+      <label>URL slug (lowercase English words with hyphens)
+        <input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="80" value={post?.slug ?? ""} placeholder="online-consultation-guide" />
+      </label>
+    </div>
+    <label>Title (up to 110 characters)<input name="title" required minlength="3" maxlength="110" value={post?.title ?? ""} /></label>
+    <label>Summary for lists and Google (10 to 200 characters)<textarea name="excerpt" required minlength="10" maxlength="200" rows="2">{post?.excerpt ?? ""}</textarea></label>
+    <div class="grid grid-2">
+      <label>Category (optional)<input name="category" maxlength="40" value={post?.category ?? ""} /></label>
+      <label>Cover image path (optional, e.g. /blog/cover.webp)<input name="cover_image" maxlength="300" pattern="/[A-Za-z0-9_./-]+" value={post?.cover_image ?? ""} /></label>
+      <label>Author<input name="author" required minlength="2" maxlength="80" value={post?.author ?? "Dr. Ayushi Kanojia"} /></label>
+      <label>Medically reviewed by (optional)<input name="reviewed_by" maxlength="80" value={post?.reviewed_by ?? ""} /></label>
+    </div>
+    <label>Other-language version
+      <select name="translation_group">
+        <option value="">Not linked</option>
+        {others.map((o) => (
+          <option value={o.translation_group} selected={o.id === linkedTo?.id}>{o.lang.toUpperCase()}: {o.title}</option>
+        ))}
+      </select>
+    </label>
+    <label>Article (Markdown: ## for headings, **bold**, - for lists, [text](https://link))
+      <textarea name="body_md" required minlength="20" maxlength="50000" rows="22" class="mono" id="body-md">{post?.body_md ?? ""}</textarea>
+    </label>
+    <div class="admin-actions">
+      <button type="submit" class="btn btn-primary" data-next={isNew ? "/admin/posts" : undefined}>{isNew ? "Save draft" : "Save changes"}</button>
+      <button type="button" class="btn btn-outline" id="preview-btn">Preview</button>
+    </div>
+  </form>
+  {post && (
+    <div class="admin-actions">
+      {post.status === "published"
+        ? <button type="button" class="btn btn-outline" data-api={`/api/admin/posts/${post.id}/publish`} data-body={JSON.stringify({ published: false })}>Unpublish</button>
+        : <button type="button" class="btn btn-primary" data-api={`/api/admin/posts/${post.id}/publish`} data-body={JSON.stringify({ published: true })} data-confirm="Publish this post? Save your changes first.">Publish</button>}
+      <button type="button" class="btn btn-outline danger" data-api={`/api/admin/posts/${post.id}`} data-method="DELETE" data-next="/admin/posts" data-confirm="Delete this post permanently?">Delete</button>
+    </div>
+  )}
+  <section class="admin-card" id="preview" hidden>
+    <h2>Preview</h2>
+    <p class="muted" id="preview-meta"></p>
+    <div class="prose" id="preview-body"></div>
+  </section>
+  <script>
+    // Preview uses the same server-side renderer as the public page, so what you see is what is published.
+    const btn = document.getElementById("preview-btn");
+    btn?.addEventListener("click", async () => {
+      const md = (document.getElementById("body-md") as HTMLTextAreaElement).value;
+      const res = await fetch("/api/admin/posts/preview", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-ahc-admin": "1" },
+        body: JSON.stringify({ body_md: md }),
+      });
+      if (!res.ok) return;
+      const data = (await res.json()) as { html: string; words: number };
+      const box = document.getElementById("preview")!;
+      document.getElementById("preview-body")!.innerHTML = data.html; // already sanitised by the server renderer
+      document.getElementById("preview-meta")!.textContent = `${data.words} words, about ${Math.max(1, Math.round(data.words / 200))} min read`;
+      box.hidden = false;
+      box.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</Admin>

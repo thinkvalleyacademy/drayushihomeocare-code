@@ -1,13 +1,41 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { langPaths, t, type Lang } from "../../../i18n";
+import PageHead from "../../../components/PageHead.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import { isLang, t } from "../../../i18n";
+import { listPublished } from "../../../lib/blog";
+import { getDb } from "../../../lib/db";
+import { readingMinutes, renderMarkdown } from "../../../lib/markdown";
 import { SITE } from "../../../site";
 
-export const getStaticPaths = langPaths;
-const lang = Astro.params.lang as Lang;
+// Rendered on demand so a published post shows without a rebuild; cached at the edge for 5 minutes (LLD section 10).
+export const prerender = false;
+const lang = Astro.params.lang;
+if (!isLang(lang)) return new Response(null, { status: 404 });
+Astro.response.headers.set("cache-control", "public, max-age=60, s-maxage=300");
+const posts = await listPublished(getDb(), lang);
+const fmtDate = (iso: string | null) => (iso ?? "").slice(0, 10).split("-").reverse().join("/");
 ---
-<Base lang={lang} path="/blog" title={`${t(lang, "blog.title")} | ${SITE.name}`} description={t(lang, "blog.description")}>
-  <h1>{t(lang, "blog.title")}</h1>
-  <!-- Blog list from the database (on-demand, edge cached) lands in week 4. -->
-  <p class="placeholder">{t(lang, "placeholder")}</p>
+<Base lang={lang} path="/blog" bare title={`${t(lang, "blog.title")} | ${SITE.name}`} description={t(lang, "blog.description")}>
+  <PageHead title={t(lang, "blog.title")} lead={t(lang, "blog.description")} />
+  <section class="section" style="padding-top:1.5rem"><div class="container">
+    {posts.length === 0 ? <p class="card muted">{t(lang, "blog.empty")}</p> : (
+      <ul class="post-grid grid grid-3">
+        {posts.map((p) => (
+          <li>
+            <a class="card post-card" href={`/${lang}/blog/${p.slug}`}>
+              {p.cover_image ? <img src={p.cover_image} alt="" loading="lazy" decoding="async" width="600" height="315" /> : <div class="post-cover-fallback" aria-hidden="true"><span>{p.category ?? t(lang, "blog.title")}</span></div>}
+              <div class="post-card-body">
+                {p.category && <span class="eyebrow">{p.category}</span>}
+                <h2>{p.title}</h2>
+                <p class="muted">{p.excerpt}</p>
+                <p class="post-meta">{fmtDate(p.published_at)} · {t(lang, "blog.minutes").replace("{n}", String(readingMinutes(renderMarkdown(p.body_md).words)))}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div></section>
+  <CtaBand lang={lang} location="blog_band" />
 </Base>

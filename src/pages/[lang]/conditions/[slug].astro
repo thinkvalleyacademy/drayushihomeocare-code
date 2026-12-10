@@ -1,9 +1,13 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Disclaimer from "../../../components/Disclaimer.astro";
 import ShareButtons from "../../../components/ShareButtons.astro";
+import Icon from "../../../components/Icon.astro";
+import CtaBand from "../../../components/CtaBand.astro";
 import { t, type Lang } from "../../../i18n";
+import { copy } from "../../../content/copy";
 import { breadcrumbJsonLd } from "../../../lib/jsonld";
 import { SITE } from "../../../site";
 
@@ -16,22 +20,36 @@ const lang = Astro.params.lang as Lang;
 const { Content } = await render(entry);
 const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const path = `/conditions/${Astro.params.slug}`;
+const c = copy(lang).conditions;
 ---
 <Base
   lang={lang}
   path={path}
+  bare
   title={`${entry.data.title} | ${SITE.name}`}
   description={entry.data.description}
   jsonLd={[breadcrumbJsonLd([
     { name: t(lang, "nav.home"), url: `${base}/${lang}/` },
+    { name: t(lang, "conditions.title"), url: `${base}/${lang}/conditions` },
     { name: entry.data.title, url: `${base}/${lang}${path}` },
   ])]}>
-  <article>
-    <h1>{entry.data.title}</h1>
-    {entry.data.placeholder && <p class="placeholder">{t(lang, "placeholder")}</p>}
-    <Content />
-    <p><a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="condition">{t(lang, "cta.book")}</a></p>
-    <ShareButtons lang={lang} url={`${base}/${lang}${path}`} title={entry.data.title} pageType="condition" />
-    <Disclaimer lang={lang} />
-  </article>
+  <PageHead title={entry.data.title} eyebrow={t(lang, "conditions.title")}>
+    <nav aria-label="Breadcrumb" class="muted"><a href={`/${lang}/`}>{t(lang, "nav.home")}</a> / <a href={`/${lang}/conditions`}>{t(lang, "conditions.title")}</a></nav>
+  </PageHead>
+  <section class="section" style="padding-top:1.5rem">
+    <div class="container hero-grid" style="align-items:start">
+      <article class="prose">
+        <Content />
+        {entry.data.placeholder && <p class="draft-note">{t(lang, "common.draft")}</p>}
+        <ShareButtons lang={lang} url={`${base}/${lang}${path}`} title={entry.data.title} pageType="condition" />
+        <Disclaimer lang={lang} />
+      </article>
+      <aside class="card">
+        <h3>{c.prepareTitle}</h3>
+        <ul class="check-list">{c.prepare.map((x) => <li><Icon name="check" size={20} /> <span>{x}</span></li>)}</ul>
+        <a class="btn btn-primary" style="width:100%;margin-top:.5rem" href={`/${lang}/book`} data-track="cta_click" data-track-location="condition">{t(lang, "cta.book")}</a>
+      </aside>
+    </div>
+  </section>
+  <CtaBand lang={lang} location="condition_band" />
 </Base>

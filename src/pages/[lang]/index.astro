@@ -1,6 +1,10 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import CtaBand from "../../components/CtaBand.astro";
 import { langPaths, t, type Lang } from "../../i18n";
+import { copy } from "../../content/copy";
 import { physicianJsonLd } from "../../lib/jsonld";
 import { waLink } from "../../lib/whatsapp";
 import { SITE } from "../../site";
@@ -8,18 +12,100 @@ import { SITE } from "../../site";
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+const c = copy(lang);
+const trustIcons = ["shield", "check", "globe", "clock"];
+const conditions = (await getCollection("conditions")).filter((e) => e.data.lang === lang).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base lang={lang} path="" title={t(lang, "home.title")} description={t(lang, "home.description")} jsonLd={[physicianJsonLd(base, lang)]}>
+<Base lang={lang} path="" bare title={t(lang, "home.title")} description={t(lang, "home.description")} jsonLd={[physicianJsonLd(base, lang)]}>
   <section class="hero">
-    <h1>{t(lang, "home.heroTitle")}</h1>
-    <p>{t(lang, "home.heroText")}</p>
-    <p><strong>{SITE.doctor}</strong> · {t(lang, "home.credentials")}</p>
-    <div class="actions">
-      <a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="hero">{t(lang, "cta.book")}</a>
-      <a class="btn btn-outline" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="hero">{t(lang, "cta.whatsapp")}</a>
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><Icon name="video" size={16} /> {c.home.eyebrow}</span>
+        <h1>{t(lang, "home.heroTitle")}</h1>
+        <p class="hero-lead">{t(lang, "home.heroText")}</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href={`/${lang}/book`} data-track="cta_click" data-track-location="hero">{t(lang, "cta.book")} <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-wa btn-lg" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="hero">{t(lang, "cta.whatsapp")}</a>
+        </div>
+        <div class="hero-meta">
+          <span><Icon name="clock" size={18} /> {t(lang, "contact.timing")}</span>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-photo">
+          {/* PLACEHOLDER: replace with the doctor's photo at public/img/doctor.webp (4:5) */}
+          <span class="initials" aria-hidden="true">AK</span>
+        </div>
+        <div class="doctor-meta">
+          <strong>{SITE.doctor}</strong>
+          <span>{t(lang, "home.credentials")}</span>
+        </div>
+        <span class="badge-float"><Icon name="shield" size={18} /> MD (Homeopathy)</span>
+      </div>
     </div>
   </section>
-  <section>
-    <p class="placeholder">{t(lang, "placeholder")} (why homeopathy, services, how it works, reviews teaser, FAQ teaser)</p>
+
+  <div class="container">
+    <div class="trust">
+      {c.home.trust.map((item, i) => <div><Icon name={trustIcons[i]} /> {item}</div>)}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>{c.home.whyTitle}</h2></div>
+      <div class="grid grid-4">
+        {c.home.why.map((w) => (
+          <div class="card"><div class="card-icon"><Icon name={w.icon} /></div><h3>{w.title}</h3><p>{w.text}</p></div>
+        ))}
+      </div>
+    </div>
   </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><h2>{c.home.servicesTitle}</h2><p>{c.home.servicesIntro}</p></div>
+      <div class="grid grid-4">
+        {c.services.map((s) => (
+          <a class="card" href={`/${lang}/services`}><div class="card-icon"><Icon name={s.icon} /></div><h3>{s.title}</h3><p>{s.text}</p></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head"><h2>{c.home.howTitle}</h2></div>
+      <div class="grid grid-3 steps">
+        {c.home.how.map((s) => <div class="card step"><span class="step-num">{s.icon}</span><h3>{s.title}</h3><p>{s.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><h2>{c.conditions.title}</h2><p>{c.conditions.intro}</p></div>
+      <div class="grid grid-3">
+        {conditions.map((e) => (
+          <a class="card" href={`/${lang}/conditions/${e.id.split("/").pop()}`}>
+            <div class="card-icon"><Icon name={e.data.icon} /></div>
+            <h3>{e.data.title}</h3>
+            <span class="card-link">{t(lang, "common.readMore")} <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>{c.home.faqTitle}</h2></div>
+      <div class="faq">
+        {c.faq.slice(0, 4).map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        <p><a href={`/${lang}/faq`}>{c.home.allFaqs} →</a> · <a href={`/${lang}/reviews`}>{t(lang, "reviews.teaser")} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} location="home_band" />
 </Base>
