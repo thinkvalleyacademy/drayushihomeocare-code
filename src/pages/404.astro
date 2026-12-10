@@ -1,0 +1,27 @@
+---
+import "../styles/global.css";
+import { SITE } from "../site";
+---
+<!doctype html>
+<html lang="hi-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Page not found | {SITE.name}</title>
+  </head>
+  <body>
+    <main class="container page not-found">
+      <p class="eyebrow">404</p>
+      <h1 lang="hi">यह पेज नहीं मिला</h1>
+      <p class="lead">Sorry, this page was not found. It may have moved or been removed.</p>
+      <p class="not-found-links">
+        <a class="btn btn-primary" href="/hi/" lang="hi">होम पेज</a>
+        <a class="btn btn-outline" href="/en/">Home page</a>
+        <a class="btn btn-outline" href="/hi/book" lang="hi">परामर्श बुक करें</a>
+        <a class="btn btn-outline" href="/en/book">Book a consultation</a>
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,11 +1,11 @@
 ---
 import { otherLang, t, type Lang } from "../i18n";
-interface Props { lang: Lang; path: string }
-const { lang, path } = Astro.props;
+interface Props { lang: Lang; path: string; href?: string }
+const { lang, path, href } = Astro.props;
 const target = otherLang(lang);
 ---
 <a
-  href={`/${target}${path || "/"}`}
+  href={href ?? `/${target}${path || "/"}`}
   hreflang={target === "hi" ? "hi-IN" : "en-IN"}
   lang={target}
   aria-label={t(lang, "lang.switchLabel")}
