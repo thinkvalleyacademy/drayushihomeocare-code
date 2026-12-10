@@ -89,7 +89,7 @@ jobs:
 
       - name: Comment preview link
         if: steps.preview.outputs.url != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const body = `Preview: ${{ steps.preview.outputs.url }}\n\n<sub>Updated for ${context.payload.pull_request.head.sha.slice(0, 7)}</sub>`;
