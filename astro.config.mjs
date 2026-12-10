@@ -23,7 +23,9 @@ export default defineConfig({
   i18n: {
     locales: ["hi", "en"],
     defaultLocale: "hi", // default language to be confirmed with the doctor (BRD open question 6)
-    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
+    // Manual: language prefixes come from src/pages/[lang]/. Astro's automatic i18n middleware would
+    // 404 every on-demand page without a language prefix, which broke /admin/login and the admin pages.
+    routing: "manual",
   },
   trailingSlash: "ignore",
 });
