@@ -1,0 +1,17 @@
+---
+import { t, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// Public IDs, set at build time from GitHub repository variables. Empty = no analytics, no banner.
+const ga = import.meta.env.PUBLIC_GA_ID ?? "";
+const clarity = import.meta.env.PUBLIC_CLARITY_ID ?? "";
+---
+<div id="ahc-analytics" data-ga={ga} data-clarity={clarity} hidden></div>
+<div id="consent-banner" class="consent" role="dialog" aria-live="polite" aria-label={t(lang, "consent.settings")} hidden>
+  <p>{t(lang, "consent.text")} <a href={`/${lang}/legal/privacy`}>{t(lang, "legal.privacy")}</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-outline" data-consent="reject">{t(lang, "consent.reject")}</button>
+    <button type="button" class="btn btn-primary" data-consent="accept">{t(lang, "consent.accept")}</button>
+  </div>
+</div>
+<script src="../scripts/track.ts"></script>

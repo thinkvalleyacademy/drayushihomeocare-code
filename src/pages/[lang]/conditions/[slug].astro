@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import Disclaimer from "../../../components/Disclaimer.astro";
+import ShareButtons from "../../../components/ShareButtons.astro";
 import { t, type Lang } from "../../../i18n";
 import { breadcrumbJsonLd } from "../../../lib/jsonld";
 import { SITE } from "../../../site";
@@ -30,6 +31,7 @@ const path = `/conditions/${Astro.params.slug}`;
     {entry.data.placeholder && <p class="placeholder">{t(lang, "placeholder")}</p>}
     <Content />
     <p><a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="condition">{t(lang, "cta.book")}</a></p>
+    <ShareButtons lang={lang} url={`${base}/${lang}${path}`} title={entry.data.title} pageType="condition" />
     <Disclaimer lang={lang} />
   </article>
 </Base>

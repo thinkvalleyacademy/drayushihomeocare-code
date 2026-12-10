@@ -81,5 +81,14 @@
   "bk.sendWhatsapp": "Send booking ID on WhatsApp",
   "bk.addCalendar": "Add to calendar",
   "bk.weekdays": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
-  "bk.months": "January,February,March,April,May,June,July,August,September,October,November,December"
+  "bk.months": "January,February,March,April,May,June,July,August,September,October,November,December",
+  "consent.text": "We use cookies for anonymous visit statistics (Google Analytics, Microsoft Clarity) to improve this site. No health details are ever shared.",
+  "consent.accept": "Accept",
+  "consent.reject": "Reject",
+  "consent.settings": "Cookie settings",
+  "share.label": "Share",
+  "share.whatsapp": "WhatsApp",
+  "share.facebook": "Facebook",
+  "share.copy": "Copy link",
+  "share.copied": "Link copied"
 }
