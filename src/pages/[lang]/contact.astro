@@ -17,13 +17,13 @@ const base = (Astro.site?.toString() ?? "").replace(/\/$/, "");
   <PageHead title={t(lang, "contact.title")} lead={c.lead} />
   <section class="section">
     <div class="container grid grid-3">
-      <div class="card contact-item"><div class="card-icon"><Icon name="phone" /></div><div><h3>{c.phoneTitle}</h3>
+      <div class="card contact-item"><div class="card-icon"><Icon name="phone" /></div><div><h2 class="h3">{c.phoneTitle}</h2>
         <a href={`tel:${SITE.phoneE164}`} data-track="call_click" data-track-location="contact">{SITE.phoneDisplay}</a>
         <p class="muted" style="margin-top:.5rem">{c.whatsappNote}</p>
         <a class="btn btn-wa" href={waLink(SITE.whatsapp, t(lang, "whatsapp.greeting"))} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="contact">{t(lang, "cta.whatsapp")}</a></div></div>
-      <div class="card contact-item"><div class="card-icon"><Icon name="clock" /></div><div><h3>{c.hoursTitle}</h3><p>{t(lang, "contact.timing")}</p>
+      <div class="card contact-item"><div class="card-icon"><Icon name="clock" /></div><div><h2 class="h3">{c.hoursTitle}</h2><p>{t(lang, "contact.timing")}</p>
         <a class="btn btn-primary" href={`/${lang}/book`} data-track="cta_click" data-track-location="contact">{t(lang, "cta.book")}</a></div></div>
-      <div class="card contact-item"><div class="card-icon"><Icon name="mail" /></div><div><h3>{c.emailTitle}</h3><a href={`mailto:${SITE.email}`} style="word-break:break-all">{SITE.email}</a></div></div>
+      <div class="card contact-item"><div class="card-icon"><Icon name="mail" /></div><div><h2 class="h3">{c.emailTitle}</h2><a href={`mailto:${SITE.email}`} style="word-break:break-all">{SITE.email}</a></div></div>
     </div>
   </section>
 </Base>

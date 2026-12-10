@@ -16,7 +16,7 @@ const c = copy(lang);
   <section class="section">
     <div class="container grid grid-2">
       {c.services.map((s) => (
-        <div class="card card-hover"><div class="card-icon"><Icon name={s.icon} /></div><h3>{s.title}</h3><p>{s.text}</p>
+        <div class="card card-hover"><div class="card-icon"><Icon name={s.icon} /></div><h2 class="h3">{s.title}</h2><p>{s.text}</p>
           <a class="card-link" href={`/${lang}/book`} data-track="cta_click" data-track-location="services">{t(lang, "cta.book")} <Icon name="arrow" size={16} /></a></div>
       ))}
     </div>
