@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/workers-types": "^5.20261207.1",
+    "@cloudflare/workers-types": "^5.20261225.1",
     "@types/better-sqlite3": "^9.6.0",
     "better-sqlite3": "^13.2.0",
     "typescript": "^6.0.3",
